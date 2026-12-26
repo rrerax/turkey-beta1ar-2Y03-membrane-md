@@ -37,3 +37,7 @@ Production length is set by speed and is written to `run_plan.json` before any c
 ## What this sampling time cannot show
 
 Ten to fifty nanoseconds can only show whether these three crystal hydrogen bonds are still occupied during that thermal motion. They cannot give an affinity, a residence time, or ligand departure. They cannot compare 434 with 776, they cannot show what a mutation would do, and they cannot explain why a docking score rejects a geometry that is otherwise correct.
+
+## Distance, clarified 15 December 2026
+
+The 2.5 Å hydrogen-bond cutoff and the 3.2 Å water cutoff are minimum-image distances in the orthorhombic box. The angle is taken after the donor, hydrogen, and acceptor are placed in that image. The first count used the stored coordinate difference and is kept in `archive_2026-12-15_raw_distance/`. The cutoffs and the two-of-three rule are the ones written above. `test_periodic_boundary.py` checks that a contact crossing the box boundary is counted only after the minimum image.

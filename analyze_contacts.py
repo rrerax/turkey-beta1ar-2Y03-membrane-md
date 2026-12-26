@@ -2,6 +2,13 @@
 
 The result figure is written only after every replicate has reached the
 production length in run_plan.json. Rules are in PROTOCOL.md.
+
+Hydrogen-bond and water-bridge distances use the orthorhombic minimum image.
+The 2026-12-09 count used the stored coordinate difference and is kept in
+archive_2026-12-15_raw_distance/. Direct hydrogen bonds are imaged onto the
+donor before the distance and angle, which matches a periodic MDTraj check on
+all 45,000 production frames. A water bridge uses a separate minimum-image
+distance for each pair.
 """
 
 from __future__ import annotations
@@ -59,7 +66,12 @@ def angle_degrees(donor, hydrogen, acceptor):
     return np.degrees(np.arccos(np.clip(cosine, -1.0, 1.0)))
 
 
-def hbond_frames(xyz, donor, hydrogens, acceptors):
+def hbond_frames(xyz, donor, hydrogens, acceptors, lengths=None):
+    if lengths is not None:
+        anchor = xyz[:, donor, :]
+        delta = xyz - anchor[:, None, :]
+        box = np.asarray(lengths, dtype=float)[:, None, :]
+        xyz = xyz - np.rint(delta / box) * box
     passed = np.zeros(xyz.shape[0], dtype=bool)
     for hydrogen in hydrogens:
         for acceptor in acceptors:
@@ -69,14 +81,21 @@ def hbond_frames(xyz, donor, hydrogens, acceptors):
     return passed
 
 
-def water_frames(xyz, waters, ligand_atom, acceptors):
+def water_frames(xyz, waters, ligand_atom, acceptors, lengths=None):
     passed = np.zeros(xyz.shape[0], dtype=bool)
     water_xyz = xyz[:, waters, :]
     ligand_xyz = xyz[:, ligand_atom, :]
-    ligand_distance = np.linalg.norm(water_xyz - ligand_xyz[:, None, :], axis=2)
+    ligand_delta = water_xyz - ligand_xyz[:, None, :]
+    box = None if lengths is None else np.asarray(lengths, dtype=float)[:, None, :]
+    if box is not None:
+        ligand_delta = ligand_delta - box * np.rint(ligand_delta / box)
+    ligand_distance = np.linalg.norm(ligand_delta, axis=2)
     for acceptor in acceptors:
         acceptor_xyz = xyz[:, acceptor, :]
-        acceptor_distance = np.linalg.norm(water_xyz - acceptor_xyz[:, None, :], axis=2)
+        acceptor_delta = water_xyz - acceptor_xyz[:, None, :]
+        if box is not None:
+            acceptor_delta = acceptor_delta - box * np.rint(acceptor_delta / box)
+        acceptor_distance = np.linalg.norm(acceptor_delta, axis=2)
         passed |= np.any(
             (ligand_distance <= WATER_NM) & (acceptor_distance <= WATER_NM),
             axis=1,
@@ -214,25 +233,36 @@ def ligand_rmsd(trajectory, reference, selections):
 def summarize(trajectory, reference, selections):
     topology = reference.topology
     xyz = trajectory.xyz
+    if trajectory.unitcell_lengths is None or trajectory.unitcell_angles is None:
+        raise ValueError("production frames have no periodic box")
+    if not np.allclose(trajectory.unitcell_angles, 90.0, atol=0.001):
+        raise ValueError("hydrogen-bond distances assume an orthorhombic box")
+    lengths = trajectory.unitcell_lengths
     amine = selections["amine_n"][0]
     oab = selections["phenol_oab"][0]
     oac = selections["phenol_oac"][0]
     contacts = {
         "amine_asp121": hbond_frames(
-            xyz, amine, bonded_hydrogens(topology, amine), selections["asp121_od"]
+            xyz, amine, bonded_hydrogens(topology, amine), selections["asp121_od"], lengths
         ),
         "oab_ser211": hbond_frames(
-            xyz, oab, bonded_hydrogens(topology, oab), selections["ser211_og"]
+            xyz, oab, bonded_hydrogens(topology, oab), selections["ser211_og"], lengths
         ),
         "oac_ser215": hbond_frames(
-            xyz, oac, bonded_hydrogens(topology, oac), selections["ser215_og"]
+            xyz, oac, bonded_hydrogens(topology, oac), selections["ser215_og"], lengths
         ),
     }
     waters = np.array(selections["water_o"], dtype=int)
     bridges = {
-        "water_amine_asp121": water_frames(xyz, waters, amine, selections["asp121_od"]),
-        "water_oab_ser211": water_frames(xyz, waters, oab, selections["ser211_og"]),
-        "water_oac_ser215": water_frames(xyz, waters, oac, selections["ser215_og"]),
+        "water_amine_asp121": water_frames(
+            xyz, waters, amine, selections["asp121_od"], lengths
+        ),
+        "water_oab_ser211": water_frames(
+            xyz, waters, oab, selections["ser211_og"], lengths
+        ),
+        "water_oac_ser215": water_frames(
+            xyz, waters, oac, selections["ser215_og"], lengths
+        ),
     }
     oaa = selections["benzylic_oaa"][0]
     od1 = selections["asp121_od"][0]

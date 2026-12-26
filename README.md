@@ -14,16 +14,28 @@ The contact rule was written before production. A hydrogen bond on a frame is a 
 
 ## Result
 
-From `contact_result.json`:
+![Contact occupancy and ligand RMSD across three 50 ns simulations](./contacts_three_replicates.png)
+
+The amine–Asp121 hydrogen bond was present in every sampled frame. The OAB–Ser211 hydrogen bond varied most across replicates, from 0.68% to 71.92% occupancy.
+
+Distances are the orthorhombic minimum image. The 2026-12-09 count used the stored coordinate difference and is kept in `archive_2026-12-15_raw_distance/`.
 
 | Contact | Occupancy, three seeds | Persists |
 |---|---|---|
-| Amine hydrogen to Asp121 | 0.346, 0.327, 0.607 | yes |
-| Phenolic OAB to Ser211 | 0.233, 0.243, 0.004 | yes |
-| Phenolic OAC to Ser215 | 0.227, 0.327, 0.266 | yes |
-| Bridging water at each of those three pairs | all at or below 0.058 | no |
+| Amine hydrogen to Asp121 | 1.000, 1.000, 1.000 | yes |
+| Phenolic OAB to Ser211 | 0.346, 0.719, 0.007 | yes |
+| Phenolic OAC to Ser215 | 0.498, 0.998, 0.442 | yes |
+| Water, amine–Asp121 | 0.000, 0.000, 0.000 | no |
+| Water, OAB–Ser211 | 0.176, 0.092, 0.517 | no |
+| Water, OAC–Ser215 | 0.043, 0.000, 0.000 | no |
 
-The amine–aspartate hydrogen bond and both phenolic hydrogen bonds meet the pre-written rule. In the third replicate, OAB–Ser211 is essentially absent (occupancy 0.0036). Bridging waters do not persist. This describes contact variability across replicates. It does not rank ligands, it does not compare CHEMBL776 with CHEMBL434, and it does not explain a docking score.
+The amine–aspartate hydrogen bond and both phenolic hydrogen bonds meet the pre-written rule. In the third replicate, the direct OAB–Ser211 hydrogen bond is still essentially absent (occupancy 0.0068; the raw-distance count was 0.0036). The geometric water bridge at that pair is 0.517 in the same replicate. Water is recorded only. It does not turn the missing hydrogen bond into a contact that persists, and none of the three water bridges meets the two-of-three rule. This describes contact variability across replicates. It does not rank ligands, it does not compare CHEMBL776 with CHEMBL434, and it does not explain a docking score.
+
+## Direct and water-mediated contacts over time
+
+![Timeline of direct, water-mediated, simultaneous and absent contacts in each replicate](./water_states.png)
+
+In replicate 3, a water molecule bridged OAB and Ser211 in 51.7% of frames. The timeline shows when the bridge formed. Its occupancy alone cannot establish whether it compensated energetically for the loss of direct contact.
 
 ## Files
 

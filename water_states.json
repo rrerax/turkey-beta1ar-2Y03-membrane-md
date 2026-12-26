@@ -1,0 +1,495 @@
+{
+  "20261026": {
+    "frames": 5000,
+    "amine_asp121": {
+      "switches": 0,
+      "states": {
+        "neither": {
+          "frames": 0,
+          "occupancy": 0.0,
+          "segments": 0,
+          "longest_ns": 0.0
+        },
+        "direct": {
+          "frames": 5000,
+          "occupancy": 1.0,
+          "segments": 1,
+          "longest_ns": 50.0
+        },
+        "water": {
+          "frames": 0,
+          "occupancy": 0.0,
+          "segments": 0,
+          "longest_ns": 0.0
+        },
+        "both": {
+          "frames": 0,
+          "occupancy": 0.0,
+          "segments": 0,
+          "longest_ns": 0.0
+        }
+      },
+      "waters": {
+        "bridge_frames": 0,
+        "unique_waters": 0,
+        "waters_at_least_0.5ns": 0,
+        "top_water_fraction_of_bridge_frames": null,
+        "longest_closest_stay_ns": 0.0,
+        "closest_water_switches": 0,
+        "top": []
+      }
+    },
+    "oab_ser211": {
+      "switches": 337,
+      "states": {
+        "neither": {
+          "frames": 2401,
+          "occupancy": 0.4802,
+          "segments": 157,
+          "longest_ns": 6.19,
+          "ser211_chi1_median_deg": -167.3,
+          "phenol_OH_to_OG_angle_median_deg": 132.2
+        },
+        "direct": {
+          "frames": 1719,
+          "occupancy": 0.3438,
+          "segments": 24,
+          "longest_ns": 5.36,
+          "ser211_chi1_median_deg": 167.8,
+          "phenol_OH_to_OG_angle_median_deg": 14.5
+        },
+        "water": {
+          "frames": 868,
+          "occupancy": 0.1736,
+          "segments": 146,
+          "longest_ns": 0.73,
+          "ser211_chi1_median_deg": 58.1,
+          "phenol_OH_to_OG_angle_median_deg": 114.1
+        },
+        "both": {
+          "frames": 12,
+          "occupancy": 0.0024,
+          "segments": 11,
+          "longest_ns": 0.02,
+          "ser211_chi1_median_deg": 169.4,
+          "phenol_OH_to_OG_angle_median_deg": 26.8
+        }
+      },
+      "waters": {
+        "bridge_frames": 880,
+        "unique_waters": 14,
+        "waters_at_least_0.5ns": 3,
+        "top_water_fraction_of_bridge_frames": 0.485,
+        "longest_closest_stay_ns": 0.71,
+        "closest_water_switches": 9,
+        "top": [
+          {
+            "residue": 1879,
+            "frames": 427,
+            "closest_frames": 425,
+            "longest_closest_ns": 0.55
+          },
+          {
+            "residue": 5200,
+            "frames": 267,
+            "closest_frames": 267,
+            "longest_closest_ns": 0.71
+          },
+          {
+            "residue": 1959,
+            "frames": 61,
+            "closest_frames": 61,
+            "longest_closest_ns": 0.09
+          },
+          {
+            "residue": 2035,
+            "frames": 42,
+            "closest_frames": 42,
+            "longest_closest_ns": 0.05
+          },
+          {
+            "residue": 2027,
+            "frames": 29,
+            "closest_frames": 29,
+            "longest_closest_ns": 0.15
+          }
+        ]
+      }
+    },
+    "oac_ser215": {
+      "switches": 366,
+      "states": {
+        "neither": {
+          "frames": 2300,
+          "occupancy": 0.46,
+          "segments": 182,
+          "longest_ns": 2.98
+        },
+        "direct": {
+          "frames": 2486,
+          "occupancy": 0.4972,
+          "segments": 11,
+          "longest_ns": 6.66
+        },
+        "water": {
+          "frames": 212,
+          "occupancy": 0.0424,
+          "segments": 172,
+          "longest_ns": 0.04
+        },
+        "both": {
+          "frames": 2,
+          "occupancy": 0.0004,
+          "segments": 2,
+          "longest_ns": 0.01
+        }
+      },
+      "waters": {
+        "bridge_frames": 214,
+        "unique_waters": 4,
+        "waters_at_least_0.5ns": 1,
+        "top_water_fraction_of_bridge_frames": 0.911,
+        "longest_closest_stay_ns": 0.04,
+        "closest_water_switches": 0,
+        "top": [
+          {
+            "residue": 2784,
+            "frames": 195,
+            "closest_frames": 195,
+            "longest_closest_ns": 0.04
+          },
+          {
+            "residue": 5200,
+            "frames": 15,
+            "closest_frames": 15,
+            "longest_closest_ns": 0.02
+          },
+          {
+            "residue": 1837,
+            "frames": 3,
+            "closest_frames": 3,
+            "longest_closest_ns": 0.01
+          },
+          {
+            "residue": 1879,
+            "frames": 1,
+            "closest_frames": 1,
+            "longest_closest_ns": 0.01
+          }
+        ]
+      }
+    }
+  },
+  "20261027": {
+    "frames": 5000,
+    "amine_asp121": {
+      "switches": 0,
+      "states": {
+        "neither": {
+          "frames": 0,
+          "occupancy": 0.0,
+          "segments": 0,
+          "longest_ns": 0.0
+        },
+        "direct": {
+          "frames": 5000,
+          "occupancy": 1.0,
+          "segments": 1,
+          "longest_ns": 50.0
+        },
+        "water": {
+          "frames": 0,
+          "occupancy": 0.0,
+          "segments": 0,
+          "longest_ns": 0.0
+        },
+        "both": {
+          "frames": 0,
+          "occupancy": 0.0,
+          "segments": 0,
+          "longest_ns": 0.0
+        }
+      },
+      "waters": {
+        "bridge_frames": 0,
+        "unique_waters": 0,
+        "waters_at_least_0.5ns": 0,
+        "top_water_fraction_of_bridge_frames": null,
+        "longest_closest_stay_ns": 0.0,
+        "closest_water_switches": 0,
+        "top": []
+      }
+    },
+    "oab_ser211": {
+      "switches": 1281,
+      "states": {
+        "neither": {
+          "frames": 960,
+          "occupancy": 0.192,
+          "segments": 623,
+          "longest_ns": 0.12,
+          "ser211_chi1_median_deg": 60.8,
+          "phenol_OH_to_OG_angle_median_deg": 31.8
+        },
+        "direct": {
+          "frames": 3581,
+          "occupancy": 0.7162,
+          "segments": 602,
+          "longest_ns": 2.94,
+          "ser211_chi1_median_deg": 66.1,
+          "phenol_OH_to_OG_angle_median_deg": 23.5
+        },
+        "water": {
+          "frames": 444,
+          "occupancy": 0.0888,
+          "segments": 46,
+          "longest_ns": 0.64,
+          "ser211_chi1_median_deg": 60.6,
+          "phenol_OH_to_OG_angle_median_deg": 25.6
+        },
+        "both": {
+          "frames": 15,
+          "occupancy": 0.003,
+          "segments": 11,
+          "longest_ns": 0.03,
+          "ser211_chi1_median_deg": 68.4,
+          "phenol_OH_to_OG_angle_median_deg": 34.5
+        }
+      },
+      "waters": {
+        "bridge_frames": 459,
+        "unique_waters": 11,
+        "waters_at_least_0.5ns": 2,
+        "top_water_fraction_of_bridge_frames": 0.571,
+        "longest_closest_stay_ns": 0.64,
+        "closest_water_switches": 7,
+        "top": [
+          {
+            "residue": 3618,
+            "frames": 262,
+            "closest_frames": 262,
+            "longest_closest_ns": 0.6
+          },
+          {
+            "residue": 5122,
+            "frames": 105,
+            "closest_frames": 105,
+            "longest_closest_ns": 0.64
+          },
+          {
+            "residue": 4427,
+            "frames": 27,
+            "closest_frames": 26,
+            "longest_closest_ns": 0.13
+          },
+          {
+            "residue": 1784,
+            "frames": 23,
+            "closest_frames": 23,
+            "longest_closest_ns": 0.07
+          },
+          {
+            "residue": 1442,
+            "frames": 17,
+            "closest_frames": 17,
+            "longest_closest_ns": 0.14
+          }
+        ]
+      }
+    },
+    "oac_ser215": {
+      "switches": 20,
+      "states": {
+        "neither": {
+          "frames": 10,
+          "occupancy": 0.002,
+          "segments": 10,
+          "longest_ns": 0.01
+        },
+        "direct": {
+          "frames": 4990,
+          "occupancy": 0.998,
+          "segments": 11,
+          "longest_ns": 17.09
+        },
+        "water": {
+          "frames": 0,
+          "occupancy": 0.0,
+          "segments": 0,
+          "longest_ns": 0.0
+        },
+        "both": {
+          "frames": 0,
+          "occupancy": 0.0,
+          "segments": 0,
+          "longest_ns": 0.0
+        }
+      },
+      "waters": {
+        "bridge_frames": 0,
+        "unique_waters": 0,
+        "waters_at_least_0.5ns": 0,
+        "top_water_fraction_of_bridge_frames": null,
+        "longest_closest_stay_ns": 0.0,
+        "closest_water_switches": 0,
+        "top": []
+      }
+    }
+  },
+  "20261028": {
+    "frames": 5000,
+    "amine_asp121": {
+      "switches": 0,
+      "states": {
+        "neither": {
+          "frames": 0,
+          "occupancy": 0.0,
+          "segments": 0,
+          "longest_ns": 0.0
+        },
+        "direct": {
+          "frames": 5000,
+          "occupancy": 1.0,
+          "segments": 1,
+          "longest_ns": 50.0
+        },
+        "water": {
+          "frames": 0,
+          "occupancy": 0.0,
+          "segments": 0,
+          "longest_ns": 0.0
+        },
+        "both": {
+          "frames": 0,
+          "occupancy": 0.0,
+          "segments": 0,
+          "longest_ns": 0.0
+        }
+      },
+      "waters": {
+        "bridge_frames": 0,
+        "unique_waters": 0,
+        "waters_at_least_0.5ns": 0,
+        "top_water_fraction_of_bridge_frames": null,
+        "longest_closest_stay_ns": 0.0,
+        "closest_water_switches": 0,
+        "top": []
+      }
+    },
+    "oab_ser211": {
+      "switches": 1608,
+      "states": {
+        "neither": {
+          "frames": 2379,
+          "occupancy": 0.4758,
+          "segments": 802,
+          "longest_ns": 0.34,
+          "ser211_chi1_median_deg": 63.3,
+          "phenol_OH_to_OG_angle_median_deg": 58.4
+        },
+        "direct": {
+          "frames": 34,
+          "occupancy": 0.0068,
+          "segments": 32,
+          "longest_ns": 0.02,
+          "ser211_chi1_median_deg": 73.1,
+          "phenol_OH_to_OG_angle_median_deg": 33.2
+        },
+        "water": {
+          "frames": 2587,
+          "occupancy": 0.5174,
+          "segments": 775,
+          "longest_ns": 0.69,
+          "ser211_chi1_median_deg": 64.2,
+          "phenol_OH_to_OG_angle_median_deg": 65.5
+        },
+        "both": {
+          "frames": 0,
+          "occupancy": 0.0,
+          "segments": 0,
+          "longest_ns": 0.0,
+          "ser211_chi1_median_deg": null,
+          "phenol_OH_to_OG_angle_median_deg": null
+        }
+      },
+      "waters": {
+        "bridge_frames": 2587,
+        "unique_waters": 23,
+        "waters_at_least_0.5ns": 9,
+        "top_water_fraction_of_bridge_frames": 0.353,
+        "longest_closest_stay_ns": 0.69,
+        "closest_water_switches": 9,
+        "top": [
+          {
+            "residue": 807,
+            "frames": 912,
+            "closest_frames": 911,
+            "longest_closest_ns": 0.29
+          },
+          {
+            "residue": 4872,
+            "frames": 535,
+            "closest_frames": 535,
+            "longest_closest_ns": 0.54
+          },
+          {
+            "residue": 4527,
+            "frames": 217,
+            "closest_frames": 217,
+            "longest_closest_ns": 0.12
+          },
+          {
+            "residue": 1344,
+            "frames": 185,
+            "closest_frames": 185,
+            "longest_closest_ns": 0.44
+          },
+          {
+            "residue": 3438,
+            "frames": 150,
+            "closest_frames": 149,
+            "longest_closest_ns": 0.24
+          }
+        ]
+      }
+    },
+    "oac_ser215": {
+      "switches": 31,
+      "states": {
+        "neither": {
+          "frames": 2790,
+          "occupancy": 0.558,
+          "segments": 16,
+          "longest_ns": 15.29
+        },
+        "direct": {
+          "frames": 2210,
+          "occupancy": 0.442,
+          "segments": 16,
+          "longest_ns": 11.38
+        },
+        "water": {
+          "frames": 0,
+          "occupancy": 0.0,
+          "segments": 0,
+          "longest_ns": 0.0
+        },
+        "both": {
+          "frames": 0,
+          "occupancy": 0.0,
+          "segments": 0,
+          "longest_ns": 0.0
+        }
+      },
+      "waters": {
+        "bridge_frames": 0,
+        "unique_waters": 0,
+        "waters_at_least_0.5ns": 0,
+        "top_water_fraction_of_bridge_frames": null,
+        "longest_closest_stay_ns": 0.0,
+        "closest_water_switches": 0,
+        "top": []
+      }
+    }
+  }
+}
